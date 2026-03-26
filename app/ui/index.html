@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI Secure Data Intelligence Platform</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>AI Secure Data Intelligence Platform</h1>
+        <p class="sub">
+          Upload <code>.log</code>/<code>.txt</code> files or paste text. We will scan line-by-line and
+          return evidence-backed security findings.
+        </p>
+      </header>
+
+      <form id="analyzeForm" class="card" autocomplete="off">
+        <label class="field">
+          <span>Text input (optional)</span>
+          <textarea id="textInput" name="text" rows="10" spellcheck="false"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Files input (optional)</span>
+          <input id="fileInput" name="files" type="file" multiple accept=".log,.txt" />
+          <small>Only <code>.log</code> and <code>.txt</code> are supported.</small>
+        </label>
+
+        <div class="actions">
+          <button id="submitBtn" type="submit" class="primary">Analyze</button>
+          <button id="clearBtn" type="button" class="ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card" aria-live="polite" hidden>
+        <div class="result-top">
+          <div>
+            <h2>Analysis Result</h2>
+            <div id="summary" class="summary"></div>
+          </div>
+          <div class="riskBox">
+            <div class="riskLabel">Final Risk Level</div>
+            <div id="riskLevel" class="riskValue">-</div>
+            <div class="riskMeta">
+              <span>Score:</span> <span id="riskScore">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <h3>Unusual Behavior</h3>
+            <ul id="unusual" class="list"></ul>
+          </div>
+          <div>
+            <h3>Themes</h3>
+            <ul id="themes" class="list"></ul>
+          </div>
+        </div>
+
+        <div>
+          <h3>Findings</h3>
+          <div id="findings" class="findings"></div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        Tip: if a password/token/key appears, treat it as leaked and rotate/revoke immediately.
+      </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

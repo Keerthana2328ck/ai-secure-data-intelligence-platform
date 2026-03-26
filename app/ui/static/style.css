@@ -1,0 +1,265 @@
+:root {
+  --bg: #0b1220;
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.085);
+  --text: #e9eef7;
+  --muted: rgba(233, 238, 247, 0.7);
+  --border: rgba(233, 238, 247, 0.18);
+  --accent: #4dd6ff;
+  --accent2: #a8ff60;
+  --danger: #ff4d6d;
+  --warn: #ffd166;
+  --med: #9aa7ff;
+  --low: #7ee787;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(900px 500px at 20% 0%, rgba(77, 214, 255, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(168, 255, 96, 0.14), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+.hero {
+  padding: 18px 18px 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  letter-spacing: 0.2px;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.card {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+textarea,
+input[type="file"],
+input[type="text"] {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(233, 238, 247, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--text);
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+button {
+  border: 1px solid rgba(233, 238, 247, 0.2);
+  border-radius: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 700;
+}
+
+button.primary {
+  background: linear-gradient(90deg, rgba(77, 214, 255, 0.22), rgba(168, 255, 96, 0.18));
+  border-color: rgba(77, 214, 255, 0.45);
+}
+
+button.ghost {
+  opacity: 0.9;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.riskBox {
+  min-width: 260px;
+  border: 1px solid rgba(233, 238, 247, 0.18);
+  background: var(--card2);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.riskLabel {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.riskValue {
+  font-size: 24px;
+  font-weight: 900;
+  margin-top: 6px;
+}
+
+.riskMeta {
+  margin-top: 6px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+h2,
+h3 {
+  margin: 0 0 10px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.findings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .findings {
+    grid-template-columns: 1fr;
+  }
+}
+
+.findingType {
+  border: 1px solid rgba(233, 238, 247, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.findingType .head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.findingType .head strong {
+  font-size: 14px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid rgba(233, 238, 247, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+}
+
+.findingList {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.findingItem {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(233, 238, 247, 0.12);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+.findingItem .t {
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.findingItem .m {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.foot {
+  margin-top: 16px;
+  color: rgba(233, 238, 247, 0.62);
+  font-size: 12px;
+  text-align: center;
+}
+

@@ -1,0 +1,35 @@
+Metadata-Version: 2.4
+Name: ai-secure-data-intelligence-platform
+Version: 0.1.0
+Summary: AI Secure Data Intelligence Platform - log analysis engine
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: pytest>=8.0.0
+
+# AI Secure Data Intelligence Platform
+
+This project provides a log analysis engine that scans `.log` and `.txt` content for sensitive information and security risks.
+
+## API
+
+`POST /analyze`
+
+- Supports JSON input: `{ "text": "..." }`
+- Supports multipart form upload with optional `text` and one or more `files` (must be `.log` or `.txt`)
+
+## Run locally
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+Open the UI at:
+- `http://localhost:8000/`
+
+Backend endpoint:
+- `POST http://localhost:8000/analyze`
+
